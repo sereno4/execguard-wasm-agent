@@ -24,35 +24,28 @@ The project demonstrates how policy execution can be decoupled from event collec
 
 ## Architecture
 
-```text
-┌─────────────────────┐
-│   Event Source      │
-│ (eBPF / Simulated)  │
-└──────────┬──────────┘
-           │
-           ▼
-┌─────────────────────┐
-│   Rust Agent        │
-│   Async Pipeline    │
-└──────────┬──────────┘
-           │
-           ▼
-┌─────────────────────┐
-│   Wasmtime Runtime  │
-└──────────┬──────────┘
-           │
-           ▼
-┌─────────────────────┐
-│   WASM Policies     │
-└──────────┬──────────┘
-           │
-           ▼
-┌─────────────────────┐
-│ Alerts & Scoring    │
-└─────────────────────┘
-```
+```mermaid
+flowchart TD
 
----
+    subgraph Kernel["Kernel Space"]
+        A[eBPF Programs]
+    end
+
+    subgraph User["User Space"]
+        B[Rust Agent]
+        C[Wasmtime Runtime]
+        D[WASM Policies]
+        E[Risk Engine]
+    end
+
+    F[JSON Alerts]
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+```
 
 ## Features
 
